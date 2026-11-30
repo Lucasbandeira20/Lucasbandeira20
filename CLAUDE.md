@@ -197,7 +197,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
 - **GMV Max (anúncios):** cobrança por pedido = (pagamento do cliente + desconto do TikTok) ÷ ROI do anúncio. Apareceu em 08/10 nas bicicletas 23620 (R$ 11,85, ROI 17,5) e 23622 (R$ 10,53, ROI 19,7), cerca de 5% a 5,7% da venda. Não está no CONTROLE. O usuário precisa decidir se o CONTROLE considera esse custo ou se tira do GMV Max os produtos com margem perto de 10%.
 - Margem: comissão de afiliado (até 8,5%) não está no CONTROLE e derrubou várias vendas para baixo de 10%. O usuário precisa decidir se o CONTROLE passa a considerar afiliados.
-- Atualizar a ANÁLISE e a CONCILIAÇÃO a cada novo download dos relatórios (income, onhold e pedidos). Em 13/10 11:02 todos os 306 pedidos ficaram com taxas reais (income/onhold). Os pedidos de 13/10 a 24/11 (linhas 308 a 1666) estão com taxas estimadas: falta o income/onhold deles. 21627 (vendido em outubro) precisa entrar no CONTROLE.
+- Atualizar a ANÁLISE e a CONCILIAÇÃO a cada novo download dos relatórios (income, onhold e pedidos). Em 13/10 11:02 todos os 306 pedidos ficaram com taxas reais (income/onhold). Os pedidos de 13/10 a 30/11 (linhas 308 a 1906) estão com taxas estimadas: falta o income/onhold deles. 21627 (vendido em outubro) precisa entrar no CONTROLE.
 - Repassar para a PROMOÇÕES os preços que o usuário mudou à mão no CONTROLE (Nathor: bikes Aro 12, triciclos e Balance) e decidir o novo preço dos 9 SKUs em alerta de custo (col. AG do CONTROLE).
 - Bikes Nathor Aro 12 Personagens (23636, 23634, 23631) vendidas a R$ 210,29–210,72 (15% abaixo do CONTROLE de R$ 247,90) em 66 pedidos de novembro, com margem estimada de −2,2%. Confirmar com o usuário de onde vem esse desconto.
 - Bicicletas Nathor vendidas a R$ 197,51 (5% abaixo do CONTROLE) e R$ 207,40 (− R$ 0,50) entre 09/10 e 13/10, com margem de 6,4% e 9,9%. Elas não estão na lista da CAMPANHAS TIKTOK: confirmar com o usuário de onde veio esse desconto.
@@ -260,6 +260,10 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - 40 pedidos antigos zerados: 25 cancelados (pacote perdido / falha de entrega) e 15 devolvidos.
   - Pedido de devolução **sem reembolso** (R$ 0 e 0 un. devolvidas) não é devolução: a venda continua valendo (11 casos). O script já trata isso.
   - Para gravar linhas esparsas (status, cancelados), use `update_formulas` num range único com `[]` nas linhas que não mudam: elas são puladas. Em `updateCells`, uma célula vazia `{}` apaga o valor.
+- **30/11/2026 12:28 (pedidos em CSV enviado pelo usuário, comando /tiktok-pedidos):**
+  - 203 pedidos novos na ANÁLISE (linhas 1704 a 1906; 60 enviados + 143 a enviar), com taxas estimadas. Margem estimada 16,85% (lucro R$ 4.437,77 sobre R$ 26.338,02).
+  - 3 abaixo de 10%: bike 23620 a R$ 207,40 (CONTROLE R$ 220,00). 129 abaixo do CONTROLE, a maioria 5% (campanha). Todos os SKUs estão no CONTROLE.
+  - 357 status atualizados; 15 pedidos antigos zerados (9 cancelados, 6 devolvidos). CONCILIAÇÃO não alterada.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
