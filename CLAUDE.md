@@ -110,8 +110,9 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 ### Aba CONCILIAÇÃO FINANCEIRA TIKTOK
 
 - Linhas 4 a 21: resumo das vendas (fórmulas sobre a ANÁLISE). Linhas 23 a 31: onde está o dinheiro (transferido, a receber, em devolução, sem extrato).
-- Linhas 33 a 40: transferências do TikTok (aba Pagamentos do income) × soma dos pedidos do pagamento (D = SUMIFS em M pelo ID do pagamento). Col. G = caixinha para conferir no extrato do banco. B24 (já transferido) = soma da col. C.
-- Linha 44 em diante: pedido a pedido (todos os pedidos do income por pedido e do onhold, inclusive cancelados zerados e ajustes como "Reembolso de logística"). L = repasse esperado pela regra do CONTROLE; M = repasse do TikTok (real ou estimado pelo onhold); N = diferença; R = linha na ANÁLISE; **S = margem real em %** = (M − K × 7,3% − custo da ANÁLISE col. T) ÷ K, com as cores da margem do CONTROLE.
+- Linhas 33 a 89: transferências do TikTok (aba Pagamentos do income, 55 em 01/12/2026) × soma dos pedidos do pagamento (D = valor calculado pelo income). Col. G = caixinha para conferir no extrato do banco. B24 (já transferido) = SUM(C35:C89).
+- Linhas 91 a 198: ajustes do TikTok com valor (reembolso de logística de pacote perdido, reembolso da plataforma) e cobranças de pedidos cancelados que não estão na ANÁLISE. E91 = soma. F = linha na ANÁLISE.
+- **Desde 01/12/2026 o pedido a pedido fica na ANÁLISE** (col. D = PAGO dd/mm / A RECEBER / DEVOLUÇÃO EM ANDAMENTO; N:R = taxas reais), e não mais na CONCILIAÇÃO (o bloco antigo, linhas 44 a 404, saiu). B25:C27 = valores do onhold (colados); B30 = soma da col. V da ANÁLISE; B31 = diferença explicada em C31.
 - **Só é preenchida com os demonstrativos financeiros** (income por pedido + onhold). Ao receber novos: trocar na ANÁLISE a col. D (situação) e N:R (taxas reais) e reescrever o bloco pedido a pedido e as transferências.
 - **Só é preenchida com os demonstrativos financeiros** (income por pedido, income resumo, onhold), nunca com o relatório de pedidos. B30 soma o repasse da ANÁLISE só dos pedidos que estão na conciliação; B31 mostra a diferença (pedidos que a ANÁLISE já marcou como cancelados/devolvidos e o financeiro ainda não).
 - Linhas 4 a 21 (resumo das vendas) somam a ANÁLISE inteira, inclusive pedidos ainda sem financeiro.
@@ -165,8 +166,9 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 ## Rotinas agendadas
 
-- **Madrugada, 3h01 (reforço 5h01), sem navegador:** skill `/tiktok-custo-diario`. Custo no Bling → CONTROLE (E novo, AC anterior; log em HISTÓRICO CUSTO TIKTOK), preços que o usuário mudou à mão no CONTROLE → PROMOÇÕES (C, K, L e P = data da alteração; Excel FixedPriceWithSKU anexado), comparação de preço com Shopee e ML (só percentuais e o porquê; "mesmo preço" = até 1%), produtos novos fora do TikTok (aba PRODUTOS NOVOS FORA DO TIKTOK), pedidos baixados de dia → ANÁLISE, e um e-mail único para lbandeira2029@gmail.com (cc lbandeira2029.cursos@gmail.com). Números do dia na aba RESUMO DIÁRIO TIKTOK.
+- **Madrugada, 2h31 (reforço 4h31; mudado em 01/12/2026 para a janela de uso de 5 h terminar antes das 8h), sem navegador:** skill `/tiktok-custo-diario`. Custo no Bling → CONTROLE (E novo, AC anterior; log em HISTÓRICO CUSTO TIKTOK), preços que o usuário mudou à mão no CONTROLE → PROMOÇÕES (C, K, L e P = data da alteração; Excel FixedPriceWithSKU anexado), comparação de preço com Shopee e ML (só percentuais e o porquê; "mesmo preço" = até 1%), produtos novos fora do TikTok (aba PRODUTOS NOVOS FORA DO TIKTOK), pedidos baixados de dia → ANÁLISE, e um e-mail único para lbandeira2029@gmail.com (cc lbandeira2029.cursos@gmail.com). Números do dia na aba RESUMO DIÁRIO TIKTOK.
 - **Dia, 10h30 (nova tentativa às 15h), com o computador do usuário ligado — PAUSADA a pedido em 01/12/2026** (o computador não fica disponível para a sessão na nuvem; o usuário manda o CSV de pedidos): skill `/tiktok-relatorios-navegador`. Baixa no Seller Center o relatório de pedidos e o de produtos, reduz sem dados pessoais (`entrada/`), faz commit e push. Se não conseguir, e-mail avisando.
+- **8h00 (tarefa "Abrir janela de uso às 8h")**: abre uma conversa nova que só responde OK, para a janela de 5 h começar às 8h.
 - As tarefas agendadas disparam dentro da sessão de trabalho do Claude (que tem os conectores Bling, Google Sheets e Gmail).
 - **Planilha do comercial "Plano de Ação Avelar Shop"** (`1EFTCnCdn6-r8DRNOW1CrPfmjxE2luqY_kma2H_uI6J8`): **SOMENTE LEITURA, jamais alterar** (outras pessoas trabalham nela). Abas usadas: Produtos Novos, Controle Promoção ML, Regra Especial Shopee AGO2026.
 - Nunca alteram preço no CONTROLE (col. L). Depois de uma carga de produtos novos, acrescente os SKUs em `.claude/skills/tiktok-custo-diario/dados/mapa.json`.
@@ -197,7 +199,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
 - **GMV Max (anúncios):** cobrança por pedido = (pagamento do cliente + desconto do TikTok) ÷ ROI do anúncio. Apareceu em 08/10 nas bicicletas 23620 (R$ 11,85, ROI 17,5) e 23622 (R$ 10,53, ROI 19,7), cerca de 5% a 5,7% da venda. Não está no CONTROLE. O usuário precisa decidir se o CONTROLE considera esse custo ou se tira do GMV Max os produtos com margem perto de 10%.
 - Margem: comissão de afiliado (até 8,5%) não está no CONTROLE e derrubou várias vendas para baixo de 10%. O usuário precisa decidir se o CONTROLE passa a considerar afiliados.
-- Atualizar a ANÁLISE e a CONCILIAÇÃO a cada novo download dos relatórios (income, onhold e pedidos). Em 13/10 11:02 todos os 306 pedidos ficaram com taxas reais (income/onhold). Os pedidos de 13/10 a 30/11 (linhas 308 a 1906) estão com taxas estimadas: falta o income/onhold deles. 21627 (vendido em outubro) precisa entrar no CONTROLE.
+- Atualizar a ANÁLISE e a CONCILIAÇÃO a cada novo download dos relatórios (income, onhold e pedidos). Em 01/12/2026 16:09 todas as linhas com extrato ficaram com taxas reais (income/onhold); só os pedidos novos depois disso ficam estimados. 21627 (vendido em outubro) precisa entrar no CONTROLE.
 - Repassar para a PROMOÇÕES os preços que o usuário mudou à mão no CONTROLE (Nathor: bikes Aro 12, triciclos e Balance) e decidir o novo preço dos 9 SKUs em alerta de custo (col. AG do CONTROLE).
 - Bikes Nathor Aro 12 Personagens (23636, 23634, 23631) vendidas a R$ 210,29–210,72 (15% abaixo do CONTROLE de R$ 247,90) em 66 pedidos de novembro, com margem estimada de −2,2%. Confirmar com o usuário de onde vem esse desconto.
 - Bicicletas Nathor vendidas a R$ 197,51 (5% abaixo do CONTROLE) e R$ 207,40 (− R$ 0,50) entre 09/10 e 13/10, com margem de 6,4% e 9,9%. Elas não estão na lista da CAMPANHAS TIKTOK: confirmar com o usuário de onde veio esse desconto.
@@ -264,6 +266,11 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - 203 pedidos novos na ANÁLISE (linhas 1704 a 1906; 60 enviados + 143 a enviar), com taxas estimadas. Margem estimada 16,85% (lucro R$ 4.437,77 sobre R$ 26.338,02).
   - 3 abaixo de 10%: bike 23620 a R$ 207,40 (CONTROLE R$ 220,00). 129 abaixo do CONTROLE, a maioria 5% (campanha). Todos os SKUs estão no CONTROLE.
   - 357 status atualizados; 15 pedidos antigos zerados (9 cancelados, 6 devolvidos). CONCILIAÇÃO não alterada.
+- **01/12/2026 16:06 (pedidos + income + onhold):**
+  - ANÁLISE: 63 novos (1907 a 1969), 218 status, 6 zerados. Col. D e N:R reais em 1.885 linhas (1.458 pagos, 427 a receber).
+  - **Comissão da plataforma veio zerada desde meados de outubro** (ficam SFP 6%, taxa por item e GMV Max). GMV Max real: R$ 2.992,26. Margem média real 18,96%.
+  - CONCILIAÇÃO: 55 transferências (R$ 146.777,42), todas batem menos 12/11 (R$ 18,87). A receber pelo onhold R$ 50.243,57. 106 ajustes (R$ 4.929,60), a maioria reembolso de logística de pacote perdido (o TikTok paga o pedido cancelado por "Pacote perdido").
+  - income baixado em vários arquivos se sobrepõe: juntar sem duplicar por (demonstrativo, tipo, pedido, SKU ID). Scripts do lote em scratchpad (carga.py, cruza.py, conc.py); SKU ID → SKU Bling pelo relatório de pedidos.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).

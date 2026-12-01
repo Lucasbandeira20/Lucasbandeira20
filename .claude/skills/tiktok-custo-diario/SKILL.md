@@ -1,6 +1,6 @@
 ---
 name: tiktok-custo-diario
-description: Rotina da madrugada (3h01, reforço 5h01, horário de Brasília) do TikTok Shop da Avelar Shop. Sem navegador: custo no Bling → CONTROLE, preços novos do CONTROLE → PROMOÇÕES (+ Excel de upload), comparação de preço com Shopee e ML, produtos novos que ainda não estão no TikTok, pedidos baixados de dia → ANÁLISE, e um e-mail com tudo. Use quando a tarefa agendada disparar ou o usuário pedir "roda a rotina da madrugada", "atualiza o custo" ou /tiktok-custo-diario.
+description: Rotina da madrugada (2h31, reforço 4h31, horário de Brasília) do TikTok Shop da Avelar Shop. Sem navegador: custo no Bling → CONTROLE, preços novos do CONTROLE → PROMOÇÕES (+ Excel de upload), comparação de preço com Shopee e ML, produtos novos que ainda não estão no TikTok, pedidos baixados de dia → ANÁLISE, e um e-mail com tudo. Use quando a tarefa agendada disparar ou o usuário pedir "roda a rotina da madrugada", "atualiza o custo" ou /tiktok-custo-diario.
 ---
 
 # Rotina da madrugada (sem navegador)
