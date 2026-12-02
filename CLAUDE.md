@@ -21,7 +21,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | ANÁLISE MARGEM VENDAS TIKTOK | 1935682352 | Margem real de cada venda × CONTROLE |
 | CONCILIAÇÃO FINANCEIRA TIKTOK | 2026100801 | Resumo, transferências e repasse pedido a pedido |
 | GMV MAX TIKTOK | 2026100802 | Margem dos produtos da campanha GMV Max (análise, não altera o CONTROLE) |
-| 11.11-PROMO | 2026111101 | Margem dos itens da campanha 11.11 × CONTROLE (análise, não altera o CONTROLE) |
+| CAMPANHAS 11.11 e 12.12 (antiga 11.11-PROMO) | 2026111101 | Margem dos itens das campanhas 11.11/12.12 × CONTROLE e status de cada SKU na campanha (análise, não altera o CONTROLE) |
 | RESUMO DIÁRIO TIKTOK | 2026112502 | Números de cada rotina da madrugada (canais, novos, custos, PROMOÇÕES, pedidos) |
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
@@ -125,7 +125,9 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 - F e G = preço e margem do CONTROLE. H = custo GMV Max. I = margem com GMV Max (G − 5 p.p.). J = preço mínimo para 10% com GMV Max. K = situação.
 - Com ROI 20, o produto precisa de pelo menos 15% de margem no CONTROLE para ficar no GMV Max. Em 08/10/2026, 47 SKUs ficaram abaixo de 10% (bicicletas Nathor, Caloi Power Rex, Athor Brave Aro 20 e 22 pneus).
 
-### Aba 11.11-PROMO
+### Aba CAMPANHAS 11.11 e 12.12 (antiga 11.11-PROMO)
+
+- **Status na campanha (02/12/2026):** AF = ATIVO / DESATIVADO (ARRAYFORMULA pelo Product ID da col. A contra a lista da col. AH = produtos retirados no painel); AG = observação; K3:L4 = contagem. Para atualizar, troque a lista da col. AH. Arquivos do TikTok: `prefill_template` = todos os inscritos; `batch_update_price_template` = só os ativos.
 
 - Arquivo do TikTok `Processing_result_Campaign_prefill_template_*.xlsx` (linha 1 = aviso, linha 2 = cabeçalho). **Coluna G = preço da campanha.** D = SKU do vendedor.
 - Linhas 1 a 4: título, fonte e resumo (contagem por situação, margem média ponderada pelas vendas de 30 dias, quantos abaixo do CONTROLE, SKU ID repetido). Cabeçalho na linha 6; dados a partir da linha 7 (714 SKUs, até a 720).
@@ -271,6 +273,8 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - **Comissão da plataforma veio zerada desde meados de outubro** (ficam SFP 6%, taxa por item e GMV Max). GMV Max real: R$ 2.992,26. Margem média real 18,96%.
   - CONCILIAÇÃO: 55 transferências (R$ 146.777,42), todas batem menos 12/11 (R$ 18,87). A receber pelo onhold R$ 50.243,57. 106 ajustes (R$ 4.929,60), a maioria reembolso de logística de pacote perdido (o TikTok paga o pedido cancelado por "Pacote perdido").
   - income baixado em vários arquivos se sobrepõe: juntar sem duplicar por (demonstrativo, tipo, pedido, SKU ID). Scripts do lote em scratchpad (carga.py, cruza.py, conc.py); SKU ID → SKU Bling pelo relatório de pedidos.
+- **02/12/2026 (status da campanha 11.11/12.12):**
+  - Aba 11.11-PROMO renomeada para CAMPANHAS 11.11 e 12.12. Dos 714 SKUs, 637 ativos e 77 desativados (33 produtos retirados no painel). A Corrente Shimano 105 HG601 (013901) foi retirada no painel, mas ainda aparece no arquivo de ativos: conferir.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
