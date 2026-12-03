@@ -275,6 +275,9 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - income baixado em vários arquivos se sobrepõe: juntar sem duplicar por (demonstrativo, tipo, pedido, SKU ID). Scripts do lote em scratchpad (carga.py, cruza.py, conc.py); SKU ID → SKU Bling pelo relatório de pedidos.
 - **02/12/2026 (status da campanha 11.11/12.12):**
   - Aba 11.11-PROMO renomeada para CAMPANHAS 11.11 e 12.12. Dos 714 SKUs, 637 ativos e 77 desativados (33 produtos retirados no painel). A Corrente Shimano 105 HG601 (013901) foi retirada no painel, mas ainda aparece no arquivo de ativos: conferir.
+- **03/12/2026 00:00 (pedidos em CSV, comando /tiktok-pedidos):**
+  - 68 pedidos novos na ANÁLISE (linhas 1970 a 2037; 47 enviados + 21 a enviar), taxas estimadas. Nenhum abaixo de 10% (menor: bikes Nathor Personagens a R$ 247,40, 10,19%). Aba ampliada para 2500 linhas.
+  - 113 status atualizados; 5 zerados (3 cancelados, 2 devolvidos). As margens estimadas ainda descontam comissão pela regra, mas o TikTok está cobrando 0%: a margem real deve ficar maior.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
