@@ -278,6 +278,10 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 - **03/12/2026 00:00 (pedidos em CSV, comando /tiktok-pedidos):**
   - 68 pedidos novos na ANÁLISE (linhas 1970 a 2037; 47 enviados + 21 a enviar), taxas estimadas. Nenhum abaixo de 10% (menor: bikes Nathor Personagens a R$ 247,40, 10,19%). Aba ampliada para 2500 linhas.
   - 113 status atualizados; 5 zerados (3 cancelados, 2 devolvidos). As margens estimadas ainda descontam comissão pela regra, mas o TikTok está cobrando 0%: a margem real deve ficar maior.
+- **07/12/2026 (pedidos em CSV até 06/12 22:58, comando /tiktok-pedidos):**
+  - 197 pedidos novos na ANÁLISE (linhas 2038 a 2234; 91 enviados + 106 a enviar), taxas estimadas. Margem estimada 15,85% (lucro R$ 4.014,09 sobre R$ 25.326,09).
+  - 17 abaixo de 10%: 14 bikes Nathor Aro 12 (23620, 23621, 23624) a R$ 207,40 (CONTROLE R$ 220,00) e 3 selins 22785 no preço do CONTROLE (margem 7,5% depois da alta de custo de 06/12).
+  - 264 status atualizados; 9 zerados (7 cancelados, 2 devolvidos). Status gravados em blocos com range exato (um range único longo com `[]` desalinhou e foi recusado).
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
