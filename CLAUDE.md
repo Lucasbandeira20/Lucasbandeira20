@@ -105,7 +105,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 - Uma linha por pedido (enviados + a enviar), em ordem de data. Dados colados dos relatórios do TikTok; o resto é fórmula.
 - **Comando `/tiktok-pedidos`** (`.claude/skills/tiktok-pedidos/`): quando o usuário mandar o relatório `Todos_pedido-*.xlsx` (mês completo ou parcial), adiciona só os pedidos novos **na ANÁLISE**, atualiza o status (col. C) e marca cancelados/devolvidos (D = CANCELADO / DEVOLVIDO, qtd e valores zerados). **O relatório de pedidos é só de vendas: nunca grave nada na CONCILIAÇÃO com ele.** Pedidos novos ficam com D = "ESTIMADO (sem extrato)" e N, O, P como fórmula pela regra; ao receber income/onhold, trocar pelos valores reais.
-- A data | B pedido (texto) | C status | D situação financeira | E produto | F SKU | G qtd | H custo (fórmula, CONTROLE col. E) | I preço cheio | J desconto loja | K **valor de venda** (= I − J) | L desconto TikTok (pago pela plataforma, não entra na margem) | M pago pelo cliente | N comissão | O frete SFP 6% | P taxa por item | Q afiliados | R outras taxas | S imposto 7,3% | T custo produto | U custo total | V repasse TikTok | W **margem real** | X lucro | Y linha no CONTROLE | Z preço CONTROLE | AA margem CONTROLE | AB diferença | AC conferência (OK se ±0,5 p.p.) | AD motivo (fórmula nas linhas novas) | AE produto no GMV Max (SIM).
+- A data | B pedido (texto) | C status | D situação financeira | E produto | F SKU | G qtd | H custo (fórmula, CONTROLE col. E) | I preço cheio | J desconto loja | K **valor de venda** (= I − J) | L desconto TikTok (pago pela plataforma, não entra na margem) | M pago pelo cliente | N comissão | O frete SFP 6% | P taxa por item | Q afiliados | R outras taxas | S imposto (7,3%; pneus 15,3%) | T custo produto | U custo total | V repasse TikTok | W **margem real** | X lucro | Y linha no CONTROLE | Z preço CONTROLE | AA margem CONTROLE | AB diferença | AC conferência (OK se ±0,5 p.p.) | AD motivo (fórmula nas linhas novas) | AE produto no GMV Max (SIM) | AF alíquota do imposto considerada (S ÷ K, ARRAYFORMULA em AF2: 7,3%; pneus 15,3% nos pedidos novos desde 09/12/2026).
 - Cores da margem (W e AA) iguais às do CONTROLE.
 
 ### Aba CONCILIAÇÃO FINANCEIRA TIKTOK
@@ -128,7 +128,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 ### Aba CAMPANHAS 11.11 e 12.12 (antiga 11.11-PROMO)
 
-- **Status na campanha (02/12/2026):** AF = ATIVO / DESATIVADO (ARRAYFORMULA pelo Product ID da col. A contra a lista da col. AH = produtos retirados no painel); AG = observação; K3:L4 = contagem. Para atualizar, troque a lista da col. AH. Arquivos do TikTok: `prefill_template` = todos os inscritos; `batch_update_price_template` = só os ativos.
+- **Status na campanha (09/12/2026):** arquivo `prefill_template_6` (715 SKUs / 288 produtos inscritos) × `prefill_template_7` (588 SKUs / 206 produtos ativos). Dados nas linhas 7 a 721. AF = ATIVO / PAUSADO (ARRAYFORMULA: Product ID da col. A na lista da col. AH = produtos pausados; comparar com `MATCH("#"&…)`, porque COUNTIF trata os IDs de 19 dígitos como número). AG = ação sugerida (EXCLUIR DA CAMPANHA, ATENÇÃO com GMV Max, PODE ATIVAR, MANTER PAUSADO). AI = alíquota do imposto (7,3%; pneus 15,3%); Q = G × AI e AA/AB (preço mínimo) usam AI. K3:O4 = contagens. Para atualizar, troque a lista da col. AH (e G/J pelo arquivo novo).
 
 - Arquivo do TikTok `Processing_result_Campaign_prefill_template_*.xlsx` (linha 1 = aviso, linha 2 = cabeçalho). **Coluna G = preço da campanha.** D = SKU do vendedor.
 - Linhas 1 a 4: título, fonte e resumo (contagem por situação, margem média ponderada pelas vendas de 30 dias, quantos abaixo do CONTROLE, SKU ID repetido). Cabeçalho na linha 6; dados a partir da linha 7 (714 SKUs, até a 720).
@@ -162,7 +162,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 - **Taxas TikTok:**
   - comissão abaixo de R$50 = 10% + R$4; a partir de R$50 = 6% + R$6;
   - frete 6% (teto R$50);
-  - imposto 7,3%; **pneus 15,3%** desde 09/12/2026 (orientação do contador; nome com "pneu", menos fita/selante). No CONTROLE, a col. I dos pneus é `=L*0,153`.
+  - imposto 7,3%; **pneus 15,3%** desde 09/12/2026 (orientação do contador; nome com "pneu", menos fita/selante). **Regra universal:** vale em todas as abas (CONTROLE col. I = `L*0,153` e AF; CAMPANHAS TIKTOK; CAMPANHAS 11.11 e 12.12 col. AI; GMV MAX col. J; PNEUS) e nos pedidos novos da ANÁLISE (col. S pela regra, col. AF mostra a alíquota). Pedidos antigos ficam com 7,3%. Os outros produtos seguem 7,3%.
   - Margem = 1 − (custo + taxas + imposto + frete) / preço.
 - **Promoção:** a oferta precisa ser **menor** que o preço original. Se nem no preço cheio a margem chega a 10%, o SKU fica fora da promoção (ex.: 12022). Se o preço de venda for igual ao cheio, ajuste para margem de 20% (aplicado em 9301, 22309 e 20444).
 - **Limite do Bling:** a API tem cota diária (zera à meia-noite) e limite por segundo. Consulte em lotes, com pausas.
@@ -198,7 +198,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 
 ## Pendências (em aberto)
 
-- **Pneus nas campanhas:** 48 SKUs de pneu ativos na campanha 12.12 ficam abaixo de 10% no preço da campanha com o imposto de 15,3% (aba PNEUS, col. V). O usuário ainda não mexeu nas campanhas.
+- **Campanhas (09/12/2026):** 1 SKU ativo abaixo de 10% (23309 Pedivela Nero, 9,61%; mínimo R$ 60,52) e 46 ativos que só ficam abaixo de 10% com GMV Max (44 pneus, 22776 e 18465): decidir se saem do GMV Max ou da campanha. 36 SKUs pausados podem voltar (col. AG = PODE ATIVAR). Um SKU ativo sem nome (`default_product_name`, SKU ID 1737863626140779750, R$ 66,50) precisa ser conferido no painel.
 
 - Regra Especial Shopee tem 9 produtos duplicados com preços diferentes (ex.: Coroa SLX M675 24d R$ 89,00 × R$ 39,90). O usuário precisa dizer qual linha vale. Até lá, vale a primeira linha.
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
@@ -294,6 +294,12 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - O usuário subiu no painel os 129 preços marcados SUBIR PREÇO (col. Q). PROMOÇÕES: C, K, L e P ("era …") nas 129 linhas. CONTROLE: L nos 128 SKUs que mudaram e col. I = L*0,153 nas 177 linhas de pneu (inclui 21293, fora do TikTok).
   - Scripts das rotinas passam a usar 15,3% nos pneus (custo_diario.py, lib.py/precos.py dos produtos novos, fórmula S do pedidos.py).
   - `update_formulas` num range longo com muitas linhas `[null]` perdeu linhas (gravou 9 preços 111 linhas acima); foi corrigido. Para linhas esparsas, use `updateCells` por bloco contíguo e confira lendo de volta.
+- **09/12/2026 (campanhas e imposto universal dos pneus):**
+  - CAMPANHAS 11.11 e 12.12 atualizada com prefill_template_6/7: 715 SKUs, 588 ativos e 127 pausados (82 produtos). Preço da campanha mudou só em 23557 e 013901; nova linha 720 (013901, 2º SKU ID). Vendas 30d (J) atualizadas.
+  - Ativos: margem média ponderada 16,4%; nenhum pneu ativo abaixo de 10% sem GMV Max; 1 para excluir (23309); 46 abaixo de 10% só com GMV Max. Pausados que podem voltar: 36 SKUs (selins 23306, 22799, 21628; suspensão 21303; triciclos Nathor a R$ 164,40; 22808; 9088; 23110; 21 sapatilhas MX101 a 10,3%; 23407).
+  - Imposto dos pneus em 15,3% também em: CONTROLE AF (margem na promoção), CAMPANHAS TIKTOK (J e M), GMV MAX (J), CAMPANHAS 11.11 e 12.12 (Q, AA, AB pela col. AI). ANÁLISE ganhou a col. AF (alíquota considerada); CONCILIAÇÃO soma a col. S e acompanha sozinha.
+  - `updateCells` com `{}` no meio da linha apagou AH6/AH7 (já corrigido): em linhas com células puladas, grave cada célula em separado.
+  - `findReplace` com `searchByRegex` e `includeFormulas` atinge linhas ocultas pelo filtro (bom para trocar fórmulas em massa); o grupo `$1` funciona, mas um padrão com `\$` não casou: prefira texto simples ou `INDEX($B:$B;ROW())`.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).

@@ -11,6 +11,7 @@ Regras, colunas e histórico estão no `CLAUDE.md` da raiz e na aba **REGRAS E P
 - sheetIds: ANÁLISE `1935682352`, REGRAS `738877884`.
 - Nunca altere o CONTROLE, a PROMOÇÕES nem abas de ML/Shopee.
 - **Nunca grave na CONCILIAÇÃO FINANCEIRA TIKTOK com este relatório.** Ele é só de vendas. A CONCILIAÇÃO só é preenchida quando o usuário mandar os demonstrativos financeiros (income por pedido, income resumo, onhold). Pedido cancelado/devolvido também não muda nada lá: a conciliação muda quando o financeiro mostrar.
+- **Imposto (regra universal desde 09/12/2026):** pneus 15,3% (nome com "pneu", menos fita/selante); os outros produtos 7,3%. A fórmula da col. S dos pedidos novos já faz isso (pedidos.py). A col. AF (ARRAYFORMULA em AF2) mostra a alíquota usada em cada linha: não grave nada nela. Pedidos antigos continuam com 7,3%.
 - O relatório de pedidos **não traz taxas**. Comissão, SFP 6% e taxa por item dos pedidos novos ficam como **fórmula pela regra** (colunas N, O, P). Afiliado e GMV Max só aparecem no income/onhold: quando o usuário mandar esses relatórios, troque N:R pelos valores reais e a coluna D pela situação financeira.
 - O relatório tem CPF, endereço e telefone: **nunca copie esses campos** para a planilha.
 - Pasta do lote: `$L = $SCRATCH/pedidos_AAAAMMDD`. Copie o .xlsx ou .csv para lá (o script aceita os dois). Scripts com `python3 -I`.
