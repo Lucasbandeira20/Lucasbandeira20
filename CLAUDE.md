@@ -24,6 +24,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | CAMPANHAS 11.11 e 12.12 (antiga 11.11-PROMO) | 2026111101 | Margem dos itens das campanhas 11.11/12.12 × CONTROLE e status de cada SKU na campanha (análise, não altera o CONTROLE) |
 | RESUMO DIÁRIO TIKTOK | 2026112502 | Números de cada rotina da madrugada (canais, novos, custos, PROMOÇÕES, pedidos) |
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
+| PNEUS CONTROLE DE ANÚNCIOS TIKTOK | 2026120901 | Simulação dos 177 SKUs de pneu do TikTok com imposto de 15,3% (ordem de lote da PROMOÇÕES; preço que estava × preço novo; status na campanha 12.12). Só análise até o usuário autorizar a troca no CONTROLE/PROMOÇÕES |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
 
 ### Aba CONTROLE ANÚNCIOS TIKTOKSHOP 03.10
@@ -196,6 +197,8 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 6. Registre o que foi feito no HISTÓRICO da aba REGRAS E PROCESSO TIKTOK.
 
 ## Pendências (em aberto)
+
+- **Pneus com imposto de 15,3%** (orientação do contador, 09/12/2026): simulação pronta na aba PNEUS CONTROLE DE ANÚNCIOS TIKTOK (89 sobem, 88 mantêm). Aguardando autorização para trocar o imposto e os preços dos pneus no CONTROLE e na PROMOÇÕES.
 
 - Regra Especial Shopee tem 9 produtos duplicados com preços diferentes (ex.: Coroa SLX M675 24d R$ 89,00 × R$ 39,90). O usuário precisa dizer qual linha vale. Até lá, vale a primeira linha.
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
