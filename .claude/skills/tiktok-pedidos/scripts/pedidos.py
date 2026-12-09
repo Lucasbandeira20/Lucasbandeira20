@@ -50,7 +50,7 @@ def load(p):
 
 def formulas_analise(r):
     return {
-        7: f'=IF(Y{r}="";"";INDEX({CT}!$E$1:$E$1281;Y{r}))',
+        7: '=INDEX(AG:AG;ROW())',  # custo na data da venda (col. AG = MAP sobre o HISTÓRICO CUSTO TIKTOK), não muda retroativo
         10: f'=I{r}-J{r}',
         13: f'=IF(G{r}=0;0;IF(K{r}/G{r}<50;K{r}*0,1;K{r}*0,06))',
         14: f'=MIN(K{r}*0,06;50*G{r})',
@@ -65,7 +65,7 @@ def formulas_analise(r):
         25: f'=IF(Y{r}="";"";INDEX({CT}!$L$1:$L$1281;Y{r}))',
         26: f'=IF(Y{r}="";"";INDEX({CT}!$M$1:$M$1281;Y{r}))',
         27: f'=IFERROR(W{r}-AA{r};"")',
-        28: f'=IF(AB{r}="";"";IF(ABS(AB{r})<=0,005;"OK - conforme CONTROLE";IF(AB{r}>0;"ACIMA DO CONTROLE";"ABAIXO DO CONTROLE")))',
+        28: '=INDEX(AH:AH;ROW())',  # conferência do preço: painel (CONTROLE) × campanha (col. AH = MAP)
         29: (f'=IF(Y{r}="";"SKU não está no CONTROLE";LET(vu;K{r}/G{r};d;vu-Z{r};'
              f'c;IFERROR(MATCH(F{r};{CAMP}!$E$6:$E$200;0);0);'
              f'p;IF(ABS(d)<0,005;"Preço igual ao CONTROLE";IF(ABS(d+0,5)<0,005;"Vendido a R$ "&TEXT(vu;"#,##0.00")&": preço de campanha do TikTok (CONTROLE − R$ 0,50)";'
