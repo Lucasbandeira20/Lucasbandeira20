@@ -10,7 +10,7 @@ Uso: python3 -I pedidos.py <pedidos.xlsx ou .csv> <analise_AD.json> <pasta_saida
 
 Saídas na pasta:
 - resumo.txt
-- analise_novos_NN.json   linhas novas da ANÁLISE (A:AD), em partes de 40; fórmulas só na 1ª linha nova
+- analise_novos_NN.json   linhas novas da ANÁLISE (A:AD; AC = motivo, AD = GMV Max), em partes de 40; fórmulas só na 1ª linha nova
 - analise_status_C.json   coluna C (status) atualizada para todas as linhas antigas (C2:C<última>)
 - mudancas.json           pedidos antigos que viraram cancelado/devolvido (linha na ANÁLISE)
 - info.json               linhas de início, quantidades e intervalos de cópia de fórmulas
@@ -50,7 +50,7 @@ def load(p):
 
 def formulas_analise(r):
     return {
-        7: '=INDEX(AG:AG;ROW())',  # custo na data da venda (col. AG = MAP sobre o HISTÓRICO CUSTO TIKTOK), não muda retroativo
+        7: '=INDEX(AF:AF;ROW())',  # custo na data da venda (col. AF = MAP sobre o HISTÓRICO CUSTO TIKTOK), não muda retroativo
         10: f'=I{r}-J{r}',
         13: f'=IF(G{r}=0;0;IF(K{r}/G{r}<50;K{r}*0,1;K{r}*0,06))',
         14: f'=MIN(K{r}*0,06;50*G{r})',
@@ -64,9 +64,9 @@ def formulas_analise(r):
         24: f'=IFERROR(MATCH(VALUE(F{r});ARRAYFORMULA(IFERROR(VALUE({CT}!$C$1:$C$1281)));0);"")',
         25: f'=IF(Y{r}="";"";INDEX({CT}!$L$1:$L$1281;Y{r}))',
         26: f'=IF(Y{r}="";"";INDEX({CT}!$M$1:$M$1281;Y{r}))',
-        27: f'=IFERROR(W{r}-AA{r};"")',
-        28: '=INDEX(AH:AH;ROW())',  # conferência do preço: painel (CONTROLE) × campanha (col. AH = MAP)
-        29: (f'=IF(Y{r}="";"SKU não está no CONTROLE";LET(vu;K{r}/G{r};d;vu-Z{r};'
+        # col. AB (dif. margem) excluída em 09/12/2026 a pedido do usuário
+        27: '=INDEX(AG:AG;ROW())',  # conferência do preço: painel (CONTROLE) × campanha (col. AG = MAP)
+        28: (f'=IF(Y{r}="";"SKU não está no CONTROLE";LET(vu;K{r}/G{r};d;vu-Z{r};'
              f'c;IFERROR(MATCH(F{r};{CAMP}!$E$6:$E$200;0);0);'
              f'p;IF(ABS(d)<0,005;"Preço igual ao CONTROLE";IF(ABS(d+0,5)<0,005;"Vendido a R$ "&TEXT(vu;"#,##0.00")&": preço de campanha do TikTok (CONTROLE − R$ 0,50)";'
              f'IF(ABS(vu-ROUNDDOWN(Z{r}*0,95;2))<0,02;"Vendido a R$ "&TEXT(vu;"#,##0.00")&": 5% abaixo do CONTROLE (R$ "&TEXT(Z{r};"#,##0.00")&"), desconto de campanha/promoção";'
@@ -74,10 +74,10 @@ def formulas_analise(r):
              f'"Preço da campanha 10.10 (R$ "&TEXT(vu;"#,##0.00")&")";"Vendido a R$ "&TEXT(vu;"#,##0.00")&", "&IF(d<0;"abaixo";"acima")&" do CONTROLE (R$ "&TEXT(Z{r};"#,##0.00")&")"))));'
              f'IF(AND(ISNUMBER(W{r});W{r}<0,1);"MARGEM ABAIXO DE 10%. ";"")&p&'
              f'IF(LEFT(D{r};8)="ESTIMADO";". Taxas estimadas pela regra (afiliado e GMV Max só aparecem no income)"'
-             f'&IF(AE{r}="SIM";". Produto no GMV Max: se a venda veio do anúncio, desconta ~5%";"");'
+             f'&IF(AD{r}="SIM";". Produto no GMV Max: se a venda veio do anúncio, desconta ~5%";"");'
              f'IF(LEFT(D{r};4)="PAGO";". Taxas reais (income)";". Taxas do onhold")'
              f'&IF(R{r}>0;". GMV Max R$ "&TEXT(R{r};"#,##0.00");"")&IF(Q{r}>0;". Afiliado R$ "&TEXT(Q{r};"#,##0.00");""))))'),
-        30: f'=IF(COUNTIF({GMV}!$D$7:$D;F{r})>0;"SIM";"")',
+        29: f'=IF(COUNTIF({GMV}!$D$7:$D;F{r})>0;"SIM";"")',
     }
 
 
@@ -129,7 +129,8 @@ def main():
                 'pedido': pid, 'linha_analise': row,
                 'status': d['Order Status'], 'tipo': tipo, 'sku': d['Seller SKU'],
                 'reembolso': brl(d.get('Order Refund Amount')), 'qtd_devolvida': d.get('Sku Quantity of return'),
-                'cancelado_em': d.get('Cancelled Time'),  # vem como MM/DD/AAAA 'motivo': d.get('Cancel Reason'), 'por': d.get('Cancel By'),
+                # cancelado_em vem como MM/DD/AAAA
+                'cancelado_em': d.get('Cancelled Time'), 'motivo': d.get('Cancel Reason'), 'por': d.get('Cancel By'),
                 'situacao': 'CANCELADO' if d['Order Status'] == 'Cancelado' else 'DEVOLVIDO (reembolso)',
             })
 
@@ -157,7 +158,7 @@ def main():
         row = [dt(d['Created Time']).strftime('%d/%m/%Y %H:%M'), "'" + str(d['Order ID']), status,
                'ESTIMADO (sem extrato)', prod, "'" + str(d['Seller SKU']), q, None, cheio, dl, None,
                brl(d['SKU Platform Discount']), 0 if str(d['Order ID']) in vistos else brl(d['Order Amount']), None, None, None, 0, 0,
-               None, None, None, None, None, None, None, None, None, None, None, None, None]
+               None, None, None, None, None, None, None, None, None, None, None, None]  # até AD (30 colunas; AE:AG são ARRAYFORMULA/MAP)
         vistos.add(str(d['Order ID']))
         if i == 0:
             for k, v in formulas_analise(r0).items():
@@ -170,7 +171,7 @@ def main():
     json.dump(mudancas, open(f'{out}/mudancas.json', 'w'), ensure_ascii=False, indent=1)
     info = {'analise_inicio': r0, 'analise_fim': r0 + len(an_rows) - 1, 'novos': len(novos),
             'status_ate_linha': last_an,
-            'copiar_formulas_analise_colunas': 'H,K,N,O,P,S:AE (da linha inicial para as demais)'}
+            'copiar_formulas_analise_colunas': 'H,K,N,O,P,S:AD (da linha inicial para as demais)'}
     json.dump(info, open(f'{out}/info.json', 'w'), ensure_ascii=False, indent=1)
 
     from collections import Counter

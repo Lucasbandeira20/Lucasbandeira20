@@ -11,9 +11,10 @@ Regras, colunas e histórico estão no `CLAUDE.md` da raiz e na aba **REGRAS E P
 - sheetIds: ANÁLISE `1935682352`, REGRAS `738877884`.
 - Nunca altere o CONTROLE, a PROMOÇÕES nem abas de ML/Shopee.
 - **Nunca grave na CONCILIAÇÃO FINANCEIRA TIKTOK com este relatório.** Ele é só de vendas. A CONCILIAÇÃO só é preenchida quando o usuário mandar os demonstrativos financeiros (income por pedido, income resumo, onhold). Pedido cancelado/devolvido também não muda nada lá: a conciliação muda quando o financeiro mostrar.
-- **Imposto (regra universal desde 09/12/2026):** pneus 15,3% (nome com "pneu", menos fita/selante); os outros produtos 7,3%. A fórmula da col. S dos pedidos novos já faz isso (pedidos.py). A col. AF (ARRAYFORMULA em AF2) mostra a alíquota usada em cada linha: não grave nada nela. Pedidos antigos continuam com 7,3%.
-- **Custo na data da venda (desde 09/12/2026):** a col. H é `=INDEX(AG:AG;ROW())`. A col. AG (MAP em AG2) busca no HISTÓRICO CUSTO TIKTOK a primeira mudança de custo do SKU **depois** da data da venda e usa o custo anterior; sem mudança depois, usa o custo atual do CONTROLE. Assim o custo de uma venda antiga não muda quando o Bling muda. Não grave nada em AG nem AH.
-- **Conferência (col. AC = `=INDEX(AH:AH;ROW())`, MAP em AH2):** OK - IGUAL AO PAINEL (preço do CONTROLE); OK - IGUAL AO PREÇO DE CAMPANHA (aba CAMPANHAS 11.11 e 12.12, col. G); ATENÇÃO quando vendeu no preço de campanha e o item está pausado (vendas a partir da data em `'CAMPANHAS 11.11 e 12.12'!AF5`); ABAIXO DOS 2 PREÇOS (vermelho); ACIMA DO PAINEL.
+- **Imposto (regra universal desde 09/12/2026):** pneus 15,3% (nome com "pneu", menos fita/selante); os outros produtos 7,3%. A fórmula da col. S dos pedidos novos já faz isso (pedidos.py). A col. AE (ARRAYFORMULA em AE2) mostra a alíquota usada em cada linha: não grave nada nela. Pedidos antigos continuam com 7,3%.
+- **Custo na data da venda (desde 09/12/2026):** a col. H é `=INDEX(AF:AF;ROW())`. A col. AF (MAP em AF2) busca no HISTÓRICO CUSTO TIKTOK a primeira mudança de custo do SKU **depois** da data da venda e usa o custo anterior; sem mudança depois, usa o custo atual do CONTROLE. Assim o custo de uma venda antiga não muda quando o Bling muda. Não grave nada em AE, AF nem AG.
+- **Conferência (col. AB = `=INDEX(AG:AG;ROW())`, MAP em AG2):** OK - IGUAL AO PAINEL (preço do CONTROLE); OK - IGUAL AO PREÇO DE CAMPANHA (aba CAMPANHAS 11.11 e 12.12, col. G); ATENÇÃO quando vendeu no preço de campanha e o item está pausado (vendas a partir da data em `'CAMPANHAS 11.11 e 12.12'!AF5`); ABAIXO DOS 2 PREÇOS (vermelho); ACIMA DO PAINEL.
+- A antiga col. AB (dif. margem) foi excluída em 09/12/2026: AB = conferência, AC = motivo, AD = GMV Max.
 - O relatório de pedidos **não traz taxas**. Comissão, SFP 6% e taxa por item dos pedidos novos ficam como **fórmula pela regra** (colunas N, O, P). Afiliado e GMV Max só aparecem no income/onhold: quando o usuário mandar esses relatórios, troque N:R pelos valores reais e a coluna D pela situação financeira.
 - O relatório tem CPF, endereço e telefone: **nunca copie esses campos** para a planilha.
 - Pasta do lote: `$L = $SCRATCH/pedidos_AAAAMMDD`. Copie o .xlsx ou .csv para lá (o script aceita os dois). Scripts com `python3 -I`.
@@ -38,18 +39,18 @@ Pedidos antigos que não vierem no arquivo (relatório parcial) ficam como estã
    A 1ª linha nova leva todas as fórmulas; as outras vêm com `null` nas colunas de fórmula.
 2. Um `update_spreadsheet` com (se a aba tiver filtro ativo, o copyPaste falha com "intervalo com uma linha filtrada": use `repeatCell` com a fórmula da 2ª linha nova em cada coluna, que ajusta as referências, e `repeatCell` com o formato; não mexa no filtro do usuário):
    - `copyPaste PASTE_FORMAT` da última linha antiga (A:AD) para as novas;
-   - `copyPaste PASTE_FORMULA` da 1ª linha nova para as demais nas colunas H, K, N:P e S:AE (índices 7, 10, 13–15, 18–30).
+   - `copyPaste PASTE_FORMULA` da 1ª linha nova para as demais nas colunas H, K, N:P e S:AD (índices 7, 10, 13–15, 18–29).
 3. Status: `update_formulas` de `analise_status_C.json` em `C2` (atualiza "Enviado / Entregue" etc. das linhas antigas).
-   Para economizar, mande só o que mudou: range único `C2:C<fim>` com `[]` nas linhas iguais (linha vazia é pulada). O mesmo vale para os cancelados (`D<lin>:R<lin>` e `AD`). Não use `updateCells` com `{}`: apaga a célula.
+   Para economizar, mande só o que mudou: range único `C2:C<fim>` com `[]` nas linhas iguais (linha vazia é pulada). O mesmo vale para os cancelados (`D<lin>:R<lin>` e `AC`). Não use `updateCells` com `{}`: apaga a célula.
 4. Para cada item de `mudancas.json` (cancelado ou devolvido):
    - ANÁLISE, linha `linha_analise`: `D:R` = `[situacao, null, null, 0, null, 0, 0, null, 0, 0, 0, 0, 0, 0, 0]`
-     (D situação, G qtd 0, I/J/L:R zerados; H e K continuam fórmula) e `AD` com o motivo (data, quem cancelou, valor reembolsado).
+     (D situação, G qtd 0, I/J/L:R zerados; H e K continuam fórmula) e `AC` com o motivo (data, quem cancelou, valor reembolsado).
    - Na CONCILIAÇÃO não muda nada. A linha "Diferença (tem que ser zero)" vai mostrar a diferença desses pedidos até chegar o financeiro: avise o usuário.
 
 ## Passo 4: conferir
-- ANÁLISE: leia `W<ini>:AE<fim>` (o resultado é grande: vem salvo em arquivo; resuma com python). Nenhum `#N/A`/`#REF!`;
-  coluna Y (linha no CONTROLE) preenchida. SKU sem linha no CONTROLE aparece em AD como "SKU não está no CONTROLE": avise.
-- Resuma ao usuário: quantos novos, margem estimada, quantos abaixo de 10% e por quê (coluna AD), cancelados/devolvidos.
+- ANÁLISE: leia `W<ini>:AD<fim>` (o resultado é grande: vem salvo em arquivo; resuma com python). Nenhum `#N/A`/`#REF!`;
+  coluna Y (linha no CONTROLE) preenchida. SKU sem linha no CONTROLE aparece em AC como "SKU não está no CONTROLE": avise.
+- Resuma ao usuário: quantos novos, margem estimada, quantos abaixo de 10% e por quê (coluna AC), cancelados/devolvidos.
 
 ## Passo 5: registrar
 - HISTÓRICO da aba REGRAS E PROCESSO TIKTOK (inserir linha logo após o último item de data do HISTÓRICO) e `CLAUDE.md`.
