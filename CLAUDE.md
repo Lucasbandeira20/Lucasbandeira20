@@ -162,7 +162,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 - **Taxas TikTok:**
   - comissão abaixo de R$50 = 10% + R$4; a partir de R$50 = 6% + R$6;
   - frete 6% (teto R$50);
-  - imposto 7,3%.
+  - imposto 7,3%; **pneus 15,3%** desde 09/12/2026 (orientação do contador; nome com "pneu", menos fita/selante). No CONTROLE, a col. I dos pneus é `=L*0,153`.
   - Margem = 1 − (custo + taxas + imposto + frete) / preço.
 - **Promoção:** a oferta precisa ser **menor** que o preço original. Se nem no preço cheio a margem chega a 10%, o SKU fica fora da promoção (ex.: 12022). Se o preço de venda for igual ao cheio, ajuste para margem de 20% (aplicado em 9301, 22309 e 20444).
 - **Limite do Bling:** a API tem cota diária (zera à meia-noite) e limite por segundo. Consulte em lotes, com pausas.
@@ -198,7 +198,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 
 ## Pendências (em aberto)
 
-- **Pneus com imposto de 15,3%** (orientação do contador, 09/12/2026): simulação pronta na aba PNEUS CONTROLE DE ANÚNCIOS TIKTOK com margem mínima de 13% por SKU (F2; 129 sobem, 48 mantêm, média 14,5%; col. Z = versão anterior com mínimo de 10%). Aguardando autorização para trocar o imposto e os preços dos pneus no CONTROLE e na PROMOÇÕES.
+- **Pneus nas campanhas:** 48 SKUs de pneu ativos na campanha 12.12 ficam abaixo de 10% no preço da campanha com o imposto de 15,3% (aba PNEUS, col. V). O usuário ainda não mexeu nas campanhas.
 
 - Regra Especial Shopee tem 9 produtos duplicados com preços diferentes (ex.: Coroa SLX M675 24d R$ 89,00 × R$ 39,90). O usuário precisa dizer qual linha vale. Até lá, vale a primeira linha.
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
@@ -289,6 +289,11 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - 27 pedidos novos na ANÁLISE (linhas 2235 a 2261; 18 enviados + 9 a enviar), taxas estimadas. Margem estimada 15,82% (lucro R$ 430,14 sobre R$ 2.719,50).
   - 3 abaixo de 10%: 2 bikes 23620 a R$ 207,40 (CONTROLE R$ 220,00) e 1 selim 22785 a R$ 44,11 (CONTROLE R$ 49,90, 7,5%).
   - 151 status atualizados; 6 zerados (4 cancelados, 2 devolvidos). Status esparsos gravados num único `update_spreadsheet` com `repeatCell` por célula (sem risco de desalinhar).
+- **09/12/2026 16:27 (pneus com imposto de 15,3%):**
+  - Aba nova PNEUS CONTROLE DE ANÚNCIOS TIKTOK (177 SKUs de pneu do TikTok, em ordem de lote da PROMOÇÕES). Preço novo (col. Q) = mantém o atual se a margem com 15,3% for >= 13%; senão, o primeiro preço redondo com 13% (18729 ficou em R$ 487,90, 12,85%, por causa do preço cheio). Col. Z = versão com mínimo de 10%.
+  - O usuário subiu no painel os 129 preços marcados SUBIR PREÇO (col. Q). PROMOÇÕES: C, K, L e P ("era …") nas 129 linhas. CONTROLE: L nos 128 SKUs que mudaram e col. I = L*0,153 nas 177 linhas de pneu (inclui 21293, fora do TikTok).
+  - Scripts das rotinas passam a usar 15,3% nos pneus (custo_diario.py, lib.py/precos.py dos produtos novos, fórmula S do pedidos.py).
+  - `update_formulas` num range longo com muitas linhas `[null]` perdeu linhas (gravou 9 preços 111 linhas acima); foi corrigido. Para linhas esparsas, use `updateCells` por bloco contíguo e confira lendo de volta.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).

@@ -33,10 +33,19 @@ def load_values(path):
 
 
 # ---------- TikTok ----------
-def ttm(c, p):
-    """Margem TikTok: comissão (<50: 10%+4; >=50: 6%+6) + frete 6% (teto 50) + imposto 7,3%."""
+IMP_PADRAO, IMP_PNEU = 0.073, 0.153  # pneus: 15,3% desde 09/12/2026 (orientação do contador)
+
+
+def imposto(nome):
+    """Alíquota do produto: 15,3% para pneus (nome com "pneu", menos fita/selante), 7,3% para o resto."""
+    n = (nome or '').strip().lower()
+    return IMP_PNEU if 'pneu' in n and not n.startswith(('fita', 'selante')) else IMP_PADRAO
+
+
+def ttm(c, p, imp=IMP_PADRAO):
+    """Margem TikTok: comissão (<50: 10%+4; >=50: 6%+6) + frete 6% (teto 50) + imposto (7,3%; pneus 15,3%)."""
     f = (p * 0.1 + 4 if p < 50 else p * 0.06 + 6) + min(p * 0.06, 50)
-    return 1 - (c + f + p * 0.073) / p
+    return 1 - (c + f + p * imp) / p
 
 
 NICE = sorted(set([n + 0.90 for n in range(4, 50)] +
@@ -44,9 +53,9 @@ NICE = sorted(set([n + 0.90 for n in range(4, 50)] +
 NICE = [round(x, 2) for x in NICE if x > 4]
 
 
-def first_m(c, alvo):
+def first_m(c, alvo, imp=IMP_PADRAO):
     """Primeiro preço redondo com margem >= alvo."""
-    return next(v for v in NICE if ttm(c, v) >= alvo)
+    return next(v for v in NICE if ttm(c, v, imp) >= alvo)
 
 
 def nice_below(x):

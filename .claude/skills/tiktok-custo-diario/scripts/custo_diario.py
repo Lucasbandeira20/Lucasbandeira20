@@ -31,14 +31,20 @@ def num(s):
         return None
 
 
-def margem(custo, preco):
+def imposto(nome):
+    """15,3% para pneus (desde 09/12/2026; nome com "pneu", menos fita/selante), 7,3% para o resto."""
+    n = (nome or '').strip().lower()
+    return 0.153 if 'pneu' in n and not n.startswith(('fita', 'selante')) else 0.073
+
+
+def margem(custo, preco, imp=0.073):
     if not preco or custo is None:
         return None
     taxa = preco * 0.1 + 4 if preco < 50 else preco * 0.06 + 6
-    return 1 - (custo + taxa + preco * 0.073 + min(preco * 0.06, 50)) / preco
+    return 1 - (custo + taxa + preco * imp + min(preco * 0.06, 50)) / preco
 
 
-def preco_minimo(custo, alvo=0.10):
+def preco_minimo(custo, alvo=0.10, imp=0.073):
     """Primeiro preço redondo (regra do CLAUDE.md) com margem >= alvo."""
     cands = [x + 0.90 for x in range(1, 50)]
     for dez in range(50, 100000, 10):
@@ -49,7 +55,7 @@ def preco_minimo(custo, alvo=0.10):
         if len(cands) > 6000:
             break
     for p in sorted(set(round(c, 2) for c in cands)):
-        m = margem(custo, p)
+        m = margem(custo, p, imp)
         if m is not None and m >= alvo:
             return p
     return None
@@ -109,10 +115,11 @@ def main():
             continue
         L = num(g(r, 11))
         promo = num(g(r, 30))
-        mL, mP = margem(novo, L), margem(novo, promo)
+        imp = imposto(g(r, 1))
+        mL, mP = margem(novo, L, imp), margem(novo, promo, imp)
         subiu = velho is not None and novo > velho
         alerta = subiu and ((mL is not None and mL < 0.10) or (mP is not None and mP < 0.10))
-        pmin = preco_minimo(novo) if alerta else None
+        pmin = preco_minimo(novo, 0.10, imp) if alerta else None
         x = dict(linha=i, sku=sku, nome=g(r, 1), velho=velho, novo=novo, L=L, mL=mL, promo=promo, mP=mP,
                  alerta=alerta, pmin=pmin, lote=g(r, 33))
         mudou.append(x)

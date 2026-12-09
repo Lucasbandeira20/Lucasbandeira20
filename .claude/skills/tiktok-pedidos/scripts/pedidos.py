@@ -55,7 +55,7 @@ def formulas_analise(r):
         13: f'=IF(G{r}=0;0;IF(K{r}/G{r}<50;K{r}*0,1;K{r}*0,06))',
         14: f'=MIN(K{r}*0,06;50*G{r})',
         15: f'=IF(G{r}=0;0;IF(K{r}/G{r}<50;4;6)*G{r})',
-        18: f'=K{r}*0,073',
+        18: f'=K{r}*IF(AND(REGEXMATCH(LOWER(E{r});"pneu");NOT(REGEXMATCH(LOWER(E{r});"^ *(fita|selante)")));0,153;0,073)',  # pneus 15,3% desde 09/12/2026
         19: f'=H{r}*G{r}',
         20: f'=SUM(N{r}:T{r})',
         21: f'=K{r}-SUM(N{r}:R{r})',

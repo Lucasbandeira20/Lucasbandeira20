@@ -20,7 +20,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lib import first_m, nice_below, ttm  # noqa: E402
+from lib import first_m, imposto, nice_below, ttm  # noqa: E402
 
 L = sys.argv[1]
 novos = json.load(open(f'{L}/novos.json'))
@@ -40,20 +40,21 @@ for sk, v in refs.items():
         avisos.append(f'{sk} sem custo no Bling: confirme buscando só esse SKU')
         continue
     c = round(float(c), 2)
+    imp = imposto(v['name'])  # pneus: 15,3%
     shop = v['re'] or v['shp']
     if v['tk'] and (not shop or v['tk'] < shop):
         shop = v['tk']
     rr = [x for x in (shop, v['ml']) if x]
     if rr:
         p, t = round(min(rr), 2), 'igual menor canal'
-        if ttm(c, p) < 0.10:
-            p, t = first_m(c, 0.10), 'subido p/ MC 10%'
+        if ttm(c, p, imp) < 0.10:
+            p, t = first_m(c, 0.10, imp), 'subido p/ MC 10%'
     else:
-        p, t = first_m(c, 0.15), 'sem ref (MC 15%)'
+        p, t = first_m(c, 0.15, imp), 'sem ref (MC 15%)'
     nome = ' '.join(v['name'].split())
     if v['var'] not in ('Padrão', None, ''):
         nome += f" Cor:{v['var']}"
-    linhas.append(dict(sku=sk, prod=prod[sk], nome=nome, c=c, p=p, t=t, ml=v['ml'], shp=shop, cheio=cheio,
+    linhas.append(dict(sku=sk, prod=prod[sk], nome=nome, c=c, imp=imp, p=p, t=t, ml=v['ml'], shp=shop, cheio=cheio,
                        orig=orig[sk], obs=[], fora=False))
 
 # variantes: mesmo preço (o maior do grupo, para todas ficarem com margem >= mínima)
@@ -78,19 +79,19 @@ for x in linhas:
     if 'aprox' in (k['k_re'], k['k_shp'], k['k_ml']):
         x['obs'].append('Ref. por nome aproximado')
     if x['p'] >= x['orig']:
-        p20 = first_m(x['c'], 0.20)
+        p20 = first_m(x['c'], 0.20, x['imp'])
         pb = nice_below(x['orig'])
         if p20 < x['orig']:
             x['p'], msg = p20, f"venda >= preço original R$ {x['orig']:.2f}: ajustado p/ MC 20%"
-        elif pb and ttm(x['c'], pb) >= 0.10:
+        elif pb and ttm(x['c'], pb, x['imp']) >= 0.10:
             x['p'], msg = pb, f"venda >= preço original R$ {x['orig']:.2f}: maior preço abaixo dele"
         else:
             x['fora'] = True
             msg = (f"FORA DA PROMOÇÃO: no preço original R$ {x['orig']:.2f} a margem é "
-                   f"{ttm(x['c'], x['orig']) * 100:.1f}%")
+                   f"{ttm(x['c'], x['orig'], x['imp']) * 100:.1f}%")
         x['t'] += ' | ' + msg
         x['obs'].append(msg)
-    x['mc'] = round(ttm(x['c'], x['p']), 4)
+    x['mc'] = round(ttm(x['c'], x['p'], x['imp']), 4)
 
 json.dump(linhas, open(f'{L}/linhas.json', 'w'), ensure_ascii=False)
 print(dict(collections.Counter(x['t'].split(' | ')[0] for x in linhas)), '| fora da promoção:',

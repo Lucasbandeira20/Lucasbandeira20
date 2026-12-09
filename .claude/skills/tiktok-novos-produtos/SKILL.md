@@ -81,7 +81,9 @@ subagente por grupo de arquivos, que imprime o JSON compacto e chama `update_val
    validação e formatação condicional.
 4. Aplique `repeatCell` com `numberFormat TEXT` em C`d+1`:C`d+n`, por causa do zero à esquerda.
 5. Grave `ctl_BC → B:C`, `ctl_E → E`, `ctl_L → L`, `ctl_N → N`, `ctl_T → T` e `ctl_ZA → Z:AA`.
-6. Leia de volta `C` e `L` do bloco e confira com o `linhas.json`.
+6. **Pneus (imposto 15,3% desde 09/12/2026):** nas linhas de pneu (`imp` = 0,153 no `linhas.json`), troque a fórmula da col. I para
+   `=IF(L{r}="";"";L{r}*0,153)` com `updateCells` (a cópia da linha anterior traz 0,073).
+7. Leia de volta `C` e `L` do bloco e confira com o `linhas.json`.
 
 **PROMOÇÕES** (mesmas linhas da BASE, `b0`..`b1`):
 1. Grave na linha `b0` as fórmulas abaixo (troque `{r}` pelo número da linha).
