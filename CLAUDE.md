@@ -198,7 +198,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
 
 ## Pendências (em aberto)
 
-- **Pneus com imposto de 15,3%** (orientação do contador, 09/12/2026): simulação pronta na aba PNEUS CONTROLE DE ANÚNCIOS TIKTOK (89 sobem, 88 mantêm). Aguardando autorização para trocar o imposto e os preços dos pneus no CONTROLE e na PROMOÇÕES.
+- **Pneus com imposto de 15,3%** (orientação do contador, 09/12/2026): simulação pronta na aba PNEUS CONTROLE DE ANÚNCIOS TIKTOK com margem mínima de 13% por SKU (F2; 129 sobem, 48 mantêm, média 14,5%; col. Z = versão anterior com mínimo de 10%). Aguardando autorização para trocar o imposto e os preços dos pneus no CONTROLE e na PROMOÇÕES.
 
 - Regra Especial Shopee tem 9 produtos duplicados com preços diferentes (ex.: Coroa SLX M675 24d R$ 89,00 × R$ 39,90). O usuário precisa dizer qual linha vale. Até lá, vale a primeira linha.
 - Kit 3 Pneu Chaoyang Phantom Wet (18280) aparece com estoque de 4.931 no Bling, o que parece erro de cadastro. Precisa ser conferido.
