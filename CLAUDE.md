@@ -307,6 +307,10 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - Conferência (AC, nova col. AH): 819 iguais ao painel, 913 iguais ao preço de campanha, 396 abaixo dos 2 preços (bikes Nathor 23636/23620/23634/23631, selim 22799 e 22785), 28 acima do painel. Painel e campanha são os preços de hoje: vendas antigas, feitas antes de uma mudança de preço, podem aparecer como abaixo.
   - CAMPANHAS 11.11 e 12.12: GMV Max fora da análise. Pausados que podem voltar: 46 (os 10 novos são triciclos Nathor a R$ 156,66, bikes Selim Macio 23637/23638/23639 e Balance 5440).
   - findReplace com `includeFormulas` enxerga a fórmula em pt-BR (SE, ÍNDICE, E): o padrão precisa usar esses nomes; e `MAP`/`LET` não aceitam nomes de variável que parecem célula (e2, cp2).
+- **09/12/2026 (pedidos em CSV até 09/12 17:08, comando /tiktok-pedidos):**
+  - 92 pedidos novos na ANÁLISE (linhas 2262 a 2353, todos a enviar), taxas estimadas, custo pela data da venda e pneus a 15,3%. Margem estimada 14,68% (lucro R$ 1.775,90 sobre R$ 12.101,07).
+  - 11 abaixo de 10%: 9 bikes Nathor 23620/23621 a R$ 207,40 (9,9%), 21301 a R$ 251,00 (2,5%) e 22076 (2 un. a R$ 214,23 com o item pausado na campanha: conferência ATENÇÃO, 3,7%). 14 ABAIXO DOS 2 PREÇOS.
+  - 139 status atualizados; 6 zerados (3 cancelados, 3 devolvidos). Cancelamento sem reembolso (R$ 0, 0 un.) em pedido concluído não zera a venda (o pedidos.py agora trata "Cancel" como trata "Return/Refund"). A data de cancelamento do relatório vem em MM/DD/AAAA.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).

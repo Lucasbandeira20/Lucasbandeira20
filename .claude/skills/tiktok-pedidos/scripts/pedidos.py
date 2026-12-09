@@ -117,8 +117,8 @@ def main():
         novo = f"{d['Order Status']} / {d['Order Substatus'] or ''}".strip(' /')
         col_c.append([novo])
         tipo = d.get('Cancelation/Return Type') or ''
-        # pedido de devolução sem reembolso (R$ 0 e 0 un. devolvidas): a venda continua valendo
-        if tipo == 'Return/Refund' and not brl(d.get('Order Refund Amount')) \
+        # devolução ou cancelamento sem reembolso (R$ 0 e 0 un.) em pedido não cancelado: a venda continua valendo
+        if tipo in ('Return/Refund', 'Cancel') and d['Order Status'] != 'Cancelado' and not brl(d.get('Order Refund Amount')) \
                 and str(d.get('Sku Quantity of return') or '0') == '0':
             tipo = ''
         if d['Order Status'] == 'Cancelado' or tipo:
@@ -129,7 +129,7 @@ def main():
                 'pedido': pid, 'linha_analise': row,
                 'status': d['Order Status'], 'tipo': tipo, 'sku': d['Seller SKU'],
                 'reembolso': brl(d.get('Order Refund Amount')), 'qtd_devolvida': d.get('Sku Quantity of return'),
-                'cancelado_em': d.get('Cancelled Time'), 'motivo': d.get('Cancel Reason'), 'por': d.get('Cancel By'),
+                'cancelado_em': d.get('Cancelled Time'),  # vem como MM/DD/AAAA 'motivo': d.get('Cancel Reason'), 'por': d.get('Cancel By'),
                 'situacao': 'CANCELADO' if d['Order Status'] == 'Cancelado' else 'DEVOLVIDO (reembolso)',
             })
 
