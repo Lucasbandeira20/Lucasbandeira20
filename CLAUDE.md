@@ -26,6 +26,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
 | PNEUS CONTROLE DE ANÚNCIOS TIKTOK | 2026120901 | Simulação dos 177 SKUs de pneu do TikTok com imposto de 15,3% (ordem de lote da PROMOÇÕES; preço que estava × preço novo; status na campanha 12.12). Só análise até o usuário autorizar a troca no CONTROLE/PROMOÇÕES |
 | CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os SKUs ativos na campanha "Preço Imbatível" (13/07/2026 a 28/02/2027): 389 SKUs / 222 produtos (379 conferidos com o prefill_template_10 + 10 recomendados ativados à mão), com margem, estoque e prioridade (análise, não altera o CONTROLE) |
+| DIF_CANAIS | 2026121101 | Preço e margem por canal (TikTok, Shopee, ML, Site parcelado) de todos os SKUs do TikTok, com diferenças em R$ e observação (análise, valores; não altera o CONTROLE) |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
 
 ### Aba CONTROLE ANÚNCIOS TIKTOKSHOP 03.10
@@ -139,6 +140,15 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 - A:J = dados colados do arquivo (IDs em texto). K:AE = fórmulas: K linha no CONTROLE | L custo | M preço CONTROLE | N margem CONTROLE | O comissão + taxa por item | P frete 6% | Q imposto | R custo total | S lucro | **T margem da campanha** | U dif. preço R$ | V dif. preço % | W dif. margem p.p. | X dif. lucro R$ | Y no GMV Max | Z margem com GMV Max | AA preço mínimo p/ 10% | AB idem com GMV Max | AC folga R$ | AD observação | AE situação.
 - Cores da margem (N, T, Z) iguais às do CONTROLE. Linhas 1 a 6 congeladas (e colunas A:D). Filtro no cabeçalho.
 - A skill "itens ativação em campanha" só deve ser criada depois que o usuário validar esta aba.
+
+### Aba DIF_CANAIS
+
+- Só análise, valores colados (gerada em 10/12/2026). Linha 1 título, 2 premissas, 4 cabeçalho; dados de 5 a 1165 (1.161 SKUs, mesma ordem da BASE).
+- A produto | B ID do produto (texto) | C SKU (texto) | D/E valor e margem TikTok (PROMOÇÕES; senão CONTROLE) | F/G Shopee (Regra Especial) | H/I ML (Controle Promoção ML) | J tipo do anúncio ML | K/L Site parcelado (Controle Promo Site) | M TikTok − Shopee R$ | N TikTok − ML R$ (positivo = TikTok mais caro, fonte vermelha) | O observação.
+- Fontes da planilha do comercial (só leitura). Cruzamento pelo nome normalizado (e MLB → SKU da aba CONTROLE REBATES/OFERTAS).
+- Margem ML calculada com o custo do CONTROLE: taxas da aba de rebates, senão Cálculo de Margem 0203, senão estimativa (Clássico 11,5% / Premium 16,5%, frete por faixa, imposto 7,3%; pneus 14%).
+- Observação: imposto diferente do TikTok (pneus 15,3% × Shopee 13,9% / ML e Site 14%), parâmetros e rebate do ML, OBS do Site e "CONFERIR" quando o preço de um canal difere mais de 40% do TikTok (30 linhas; provável cruzamento com outro anúncio/kit).
+- Scripts em `.claude/dif_canais/` (monta.py, compacta.py).
 
 ### Aba CAMPANHA IMBATÍVEL - 28/02
 
@@ -336,6 +346,9 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - `listProducts` com 100 códigos omite SKUs sem avisar (a nota diz "inativos"): reconsulte em lotes de 50 os que não voltaram.
   - Ativação manual pelo usuário (recomendados "Convidadas"): 23394, 23401 e 8 abaixo de 10% (20719, 13065, 16902, 013901, 22796, 21202, 012066, 8454; menor 7,90%). Sete foram ativados no próprio limite (col. G digitada com o preço real). Não ativados: 22785, 23562, 23560. Linhas 386 a 395, prioridade 401 a 410. Aba: 222 produtos / 389 SKUs.
   - O usuário viu que 013901 (657) e 22796 (233) tinham estoque no Bling. Causa: na consulta em lotes de 100, os SKUs que não voltaram ficaram com estoque 0. Reconsultados os 432 códigos: 92 estão inativos com estoque 0; 57 SKUs tinham estoque, mas só 5 têm margem ≥ 10% (23502, 21613, 21625, 21614, 23211); o usuário não conseguiu ativar 23502, 21613, 21625 e 21614 (não convidados); 23211 é um tamanho da Sapatilha Scott (produto 1738521961595962598), que já está na campanha com 14 SKUs. Col. AA corrigida nas linhas 390 a 395.
+- **10/12/2026 (aba DIF_CANAIS):**
+  - 1.161 SKUs. Shopee comparado em 1.062 (TikTok mais caro 205, igual 587, mais barato 270); ML em 799 (mais caro 216, igual 6, mais barato 577). Sem Shopee 99, sem ML 362, sem Site 127.
+  - 160 com imposto diferente, 642 margens ML estimadas, 23 com rebate, 30 marcadas CONFERIR (ex.: 013766 Shopee R$ 1.990,90; 23436; 15447/23651; 23021–23025; 15511).
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
