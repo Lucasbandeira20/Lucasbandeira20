@@ -144,7 +144,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 ### Aba DIF_CANAIS
 
 - Só análise, valores colados (gerada em 10/12/2026). Linha 1 título, 2 premissas, 4 cabeçalho; dados de 5 a 1165 (1.161 SKUs, mesma ordem da BASE).
-- A produto | B ID do produto (texto) | C SKU (texto) | D/E valor e margem TikTok (PROMOÇÕES; senão CONTROLE) | F/G Shopee (Regra Especial) | H/I ML (Controle Promoção ML) | J tipo do anúncio ML | K/L Site parcelado (Controle Promo Site) | M TikTok − Shopee R$ | N TikTok − ML R$ (positivo = TikTok mais caro, fonte vermelha) | O observação.
+- A produto | B ID do produto (texto) | C SKU (texto) | D/E valor e margem TikTok (PROMOÇÕES; senão CONTROLE) | F/G Shopee (Regra Especial) | H/I ML (Controle Promoção ML) | J tipo do anúncio ML | K/L Site parcelado (Controle Promo Site) | M TikTok − menor preço entre Shopee e ML R$ (coluna incluída a pedido em 10/12) | N TikTok − Shopee R$ | O TikTok − ML R$ (M:O positivo = TikTok mais caro, fonte vermelha) | P observação.
 - Fontes da planilha do comercial (só leitura). Cruzamento pelo nome normalizado (e MLB → SKU da aba CONTROLE REBATES/OFERTAS).
 - Margem ML calculada com o custo do CONTROLE: taxas da aba de rebates, senão Cálculo de Margem 0203, senão estimativa (Clássico 11,5% / Premium 16,5%, frete por faixa, imposto 7,3%; pneus 14%).
 - Observação: imposto diferente do TikTok (pneus 15,3% × Shopee 13,9% / ML e Site 14%), parâmetros e rebate do ML, OBS do Site e "CONFERIR" quando o preço de um canal difere mais de 40% do TikTok (30 linhas; provável cruzamento com outro anúncio/kit).
