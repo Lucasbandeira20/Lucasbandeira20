@@ -25,7 +25,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | RESUMO DIÁRIO TIKTOK | 2026112502 | Números de cada rotina da madrugada (canais, novos, custos, PROMOÇÕES, pedidos) |
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
 | PNEUS CONTROLE DE ANÚNCIOS TIKTOK | 2026120901 | Simulação dos 177 SKUs de pneu do TikTok com imposto de 15,3% (ordem de lote da PROMOÇÕES; preço que estava × preço novo; status na campanha 12.12). Só análise até o usuário autorizar a troca no CONTROLE/PROMOÇÕES |
-| CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os 152 SKUs (100 produtos) que entraram na campanha, com margem, estoque e prioridade (análise, não altera o CONTROLE) |
+| CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os SKUs ativos (380 SKUs / 213 produtos em 10/12) que entraram na campanha, com margem, estoque e prioridade (análise, não altera o CONTROLE) |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
 
 ### Aba CONTROLE ANÚNCIOS TIKTOKSHOP 03.10
@@ -142,8 +142,8 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 ### Aba CAMPANHA IMBATÍVEL - 28/02
 
-- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 158 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
-- **Regras da campanha (usuário, 10/12/2026):** limite de 100 produtos pai (variações não contam); preço = limite do TikTok (col. F do arquivo) − R$ 0,50, sempre, também nas faixas "<="; nunca ativar SKU com margem < 10%; só SKU com estoque no Bling hoje; "defender ao máximo a margem". Prioridade: recomendados do TikTok → os que venderam na campanha anterior → mais vendidos de Shopee/ML (pendente: o Bling não traz itens dos pedidos pela API; pedir o relatório de vendas por produto).
+- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 386 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
+- **Regras da campanha (usuário, 10/12/2026):** sem limite de 100 produtos (corrigido pelo usuário); preço = limite do TikTok (col. F do arquivo) − R$ 0,50, sempre, também nas faixas "<="; nunca ativar SKU com margem < 10%; só SKU com estoque no Bling hoje; "defender ao máximo a margem". Prioridade: recomendados do TikTok → os que venderam na campanha anterior → mais vendidos de Shopee/ML (pendente: o Bling não traz itens dos pedidos pela API; pedir o relatório de vendas por produto).
 - A:J = dados do arquivo `Processing_result_Campaign_prefill_template_*` (IDs em texto). B, G, K:X, AB, AC = fórmulas (G = F − 0,5; T = margem; V = preço mínimo p/ 10%; X = status na 11.11/12.12). Y/Z = vendas TikTok (valores). AA = estoque Bling (kits pelo estoque virtual). AD = prioridade (valor). AE = alíquota (ARRAYFORMULA em AE7).
 - Upload: o mesmo arquivo `Processing_result_Campaign_prefill_template_9.xlsx`, só com as linhas escolhidas e a col. G trocada (texto com ponto). Fail_report do TikTok: col. H = motivo; "somente produtos convidados" = trocar o produto; "já está cadastrado" = já ativo (subir só os SKUs novos).
 
@@ -326,6 +326,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - Excel `Processing_result_Campaign_prefill_template_9.xlsx` entregue. 23549 (CST Camber) tem dois anúncios e entra nos dois.
   - O TikTok recusou 27 SKUs / 25 produtos (Fail_report: "somente produtos convidados podem participar"), todos acessórios baratos (varejo até R$ 79,90, menos 018785). O arquivo prefill não diz quem é convidado; todos os aceitos tinham varejo ≥ R$ 89. Saíram da aba e entraram 25 substitutos (prioridade 101 a 125: os que venderam, depois maior margem, varejo ≥ R$ 89, estoque ≥ 5). Aba com 100 produtos / 152 SKUs, margem média 19,4%. Excel completo reenviado.
   - 2º upload (lista inteira): 112 linhas voltaram como "O produto já está cadastrado na campanha" (já ativos, não é erro) e só 2 recusados por convite: 23310 e 23259 (varejo R$ 139 e R$ 399: o preço não explica sozinho quem é convidado). Trocados por 23394 e 23401 (Corrente Tanke S11 Vazada). **Nos próximos uploads, mande só os SKUs novos.** Aba: 100 produtos / 152 SKUs, margem média 19,65%.
+  - O limite não é de 100 produtos (usuário). 3º upload: 458 SKUs / 303 produtos (margem ≥ 10% e estoque); 230 recusados por convite, 228 SKUs / 113 produtos aceitos e incluídos na aba (prioridade 201 a 313). Aba: 213 produtos / 380 SKUs, margem média 20,3%. 4º arquivo: 24 SKUs fora do CONTROLE com estoque (Sapatilha XC302, 21627, 22004; custo do cadastro do Bling). IDs gravados com `update_values` e apóstrofo (`'1737…`) ficam em texto.
   - `listProducts` com 100 códigos omite SKUs sem avisar (a nota diz "inativos"): reconsulte em lotes de 50 os que não voltaram.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
