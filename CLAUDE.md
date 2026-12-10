@@ -25,6 +25,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | RESUMO DIÁRIO TIKTOK | 2026112502 | Números de cada rotina da madrugada (canais, novos, custos, PROMOÇÕES, pedidos) |
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
 | PNEUS CONTROLE DE ANÚNCIOS TIKTOK | 2026120901 | Simulação dos 177 SKUs de pneu do TikTok com imposto de 15,3% (ordem de lote da PROMOÇÕES; preço que estava × preço novo; status na campanha 12.12). Só análise até o usuário autorizar a troca no CONTROLE/PROMOÇÕES |
+| CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os 139 SKUs (100 produtos) que entraram na campanha, com margem, estoque e prioridade (análise, não altera o CONTROLE) |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
 
 ### Aba CONTROLE ANÚNCIOS TIKTOKSHOP 03.10
@@ -138,6 +139,13 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 - A:J = dados colados do arquivo (IDs em texto). K:AE = fórmulas: K linha no CONTROLE | L custo | M preço CONTROLE | N margem CONTROLE | O comissão + taxa por item | P frete 6% | Q imposto | R custo total | S lucro | **T margem da campanha** | U dif. preço R$ | V dif. preço % | W dif. margem p.p. | X dif. lucro R$ | Y no GMV Max | Z margem com GMV Max | AA preço mínimo p/ 10% | AB idem com GMV Max | AC folga R$ | AD observação | AE situação.
 - Cores da margem (N, T, Z) iguais às do CONTROLE. Linhas 1 a 6 congeladas (e colunas A:D). Filtro no cabeçalho.
 - A skill "itens ativação em campanha" só deve ser criada depois que o usuário validar esta aba.
+
+### Aba CAMPANHA IMBATÍVEL - 28/02
+
+- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 145 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
+- **Regras da campanha (usuário, 10/12/2026):** limite de 100 produtos pai (variações não contam); preço = limite do TikTok (col. F do arquivo) − R$ 0,50, sempre, também nas faixas "<="; nunca ativar SKU com margem < 10%; só SKU com estoque no Bling hoje; "defender ao máximo a margem". Prioridade: recomendados do TikTok → os que venderam na campanha anterior → mais vendidos de Shopee/ML (pendente: o Bling não traz itens dos pedidos pela API; pedir o relatório de vendas por produto).
+- A:J = dados do arquivo `Processing_result_Campaign_prefill_template_*` (IDs em texto). B, G, K:X, AB, AC = fórmulas (G = F − 0,5; T = margem; V = preço mínimo p/ 10%; X = status na 11.11/12.12). Y/Z = vendas TikTok (valores). AA = estoque Bling (kits pelo estoque virtual). AD = prioridade (valor). AE = alíquota (ARRAYFORMULA em AE7).
+- Upload: o mesmo arquivo `Processing_result_Campaign_prefill_template_9.xlsx`, só com as linhas escolhidas e a col. G trocada (texto com ponto).
 
 ### Relatórios do TikTok usados
 
@@ -312,6 +320,11 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - 92 pedidos novos na ANÁLISE (linhas 2262 a 2353, todos a enviar), taxas estimadas, custo pela data da venda e pneus a 15,3%. Margem estimada 14,68% (lucro R$ 1.775,90 sobre R$ 12.101,07).
   - 11 abaixo de 10%: 9 bikes Nathor 23620/23621 a R$ 207,40 (9,9%), 21301 a R$ 251,00 (2,5%) e 22076 (2 un. a R$ 214,23 com o item pausado na campanha: conferência ATENÇÃO, 3,7%). 14 ABAIXO DOS 2 PREÇOS.
   - 139 status atualizados; 6 zerados (3 cancelados, 3 devolvidos). Cancelamento sem reembolso (R$ 0, 0 un.) em pedido concluído não zera a venda (o pedidos.py agora trata "Cancel" como trata "Return/Refund"). A data de cancelamento do relatório vem em MM/DD/AAAA.
+- **10/12/2026 (CAMPANHA IMBATÍVEL - 28/02):**
+  - Arquivos prefill_template_9 (1.203 SKUs / 673 produtos) e _8 (50 recomendados). Aba nova com 100 produtos / 139 SKUs: 48 recomendados (69 SKUs), 31 que venderam 2+ un. na 11.11/12.12 (49) e 21 que venderam 1 un. (trocáveis por Shopee/ML).
+  - Margem média 17,3%, menor 10,05% (22776). Fora: 462 sem estoque (Guidão X-Time Rise, Chaoyang Phantom Dry 2.30 e pares, Kenda Booster 2.40, entre outros), 66 < 10% (recomendados 16902 e 22796), 36 fora do CONTROLE.
+  - Excel `Processing_result_Campaign_prefill_template_9.xlsx` entregue. 23549 (CST Camber) tem dois anúncios e entra nos dois.
+  - `listProducts` com 100 códigos omite SKUs sem avisar (a nota diz "inativos"): reconsulte em lotes de 50 os que não voltaram.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
