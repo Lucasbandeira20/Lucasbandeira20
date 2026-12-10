@@ -321,6 +321,10 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - 92 pedidos novos na ANÁLISE (linhas 2262 a 2353, todos a enviar), taxas estimadas, custo pela data da venda e pneus a 15,3%. Margem estimada 14,68% (lucro R$ 1.775,90 sobre R$ 12.101,07).
   - 11 abaixo de 10%: 9 bikes Nathor 23620/23621 a R$ 207,40 (9,9%), 21301 a R$ 251,00 (2,5%) e 22076 (2 un. a R$ 214,23 com o item pausado na campanha: conferência ATENÇÃO, 3,7%). 14 ABAIXO DOS 2 PREÇOS.
   - 139 status atualizados; 6 zerados (3 cancelados, 3 devolvidos). Cancelamento sem reembolso (R$ 0, 0 un.) em pedido concluído não zera a venda (o pedidos.py agora trata "Cancel" como trata "Return/Refund"). A data de cancelamento do relatório vem em MM/DD/AAAA.
+- **10/12/2026 (pedidos em CSV até 10/12 16:57, comando /tiktok-pedidos):**
+  - 47 pedidos novos na ANÁLISE (linhas 2354 a 2400, todos a enviar), taxas estimadas. Margem estimada 14,06% (lucro R$ 863,60 sobre R$ 6.141,12).
+  - 6 abaixo de 10%: bikes Nathor Aro 12 (23620, 23624, 23623) a R$ 207,40 (9,91%). 3 com conferência ATENÇÃO (item pausado na campanha), 4 ABAIXO DOS 2 PREÇOS.
+  - 83 status atualizados; 5 zerados (4 cancelados, 1 devolvido).
 - **10/12/2026 (CAMPANHA IMBATÍVEL - 28/02):**
   - Arquivos prefill_template_9 (1.203 SKUs / 673 produtos) e _8 (50 recomendados). Aba nova com 100 produtos / 139 SKUs: 48 recomendados (69 SKUs), 31 que venderam 2+ un. na 11.11/12.12 (49) e 21 que venderam 1 un. (trocáveis por Shopee/ML).
   - Margem média 17,3%, menor 10,05% (22776). Fora: 462 sem estoque (Guidão X-Time Rise, Chaoyang Phantom Dry 2.30 e pares, Kenda Booster 2.40, entre outros), 66 < 10% (recomendados 16902 e 22796), 36 fora do CONTROLE.
