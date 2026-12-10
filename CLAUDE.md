@@ -25,7 +25,7 @@ Fonte principal das regras: aba **REGRAS E PROCESSO TIKTOK** da planilha abaixo.
 | RESUMO DIÁRIO TIKTOK | 2026112502 | Números de cada rotina da madrugada (canais, novos, custos, PROMOÇÕES, pedidos) |
 | PRODUTOS NOVOS FORA DO TIKTOK | 2026112503 | Lista reescrita toda madrugada (aba Produtos Novos do comercial × TikTok) |
 | PNEUS CONTROLE DE ANÚNCIOS TIKTOK | 2026120901 | Simulação dos 177 SKUs de pneu do TikTok com imposto de 15,3% (ordem de lote da PROMOÇÕES; preço que estava × preço novo; status na campanha 12.12). Só análise até o usuário autorizar a troca no CONTROLE/PROMOÇÕES |
-| CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os SKUs ativos na campanha "Preço Imbatível" (13/07/2026 a 28/02/2027): 379 SKUs / 212 produtos, conferidos com o prefill_template_10 que entraram na campanha, com margem, estoque e prioridade (análise, não altera o CONTROLE) |
+| CAMPANHA IMBATÍVEL - 28/02 | 2026121001 | Só os SKUs ativos na campanha "Preço Imbatível" (13/07/2026 a 28/02/2027): 389 SKUs / 222 produtos (379 conferidos com o prefill_template_10 + 10 recomendados ativados à mão), com margem, estoque e prioridade (análise, não altera o CONTROLE) |
 | HISTÓRICO CUSTO TIKTOK | 2026112501 | Log da rotina diária de custo (B2 = última execução, D2 = situação; dados a partir da linha 5) |
 
 ### Aba CONTROLE ANÚNCIOS TIKTOKSHOP 03.10
@@ -142,7 +142,7 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 ### Aba CAMPANHA IMBATÍVEL - 28/02
 
-- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 385 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
+- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 395 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
 - **Regras da campanha (usuário, 10/12/2026):** sem limite de 100 produtos (corrigido pelo usuário); preço = limite do TikTok (col. F do arquivo) − R$ 0,50, sempre, também nas faixas "<="; nunca ativar SKU com margem < 10%; só SKU com estoque no Bling hoje; "defender ao máximo a margem". Prioridade: recomendados do TikTok → os que venderam na campanha anterior → mais vendidos de Shopee/ML (pendente: o Bling não traz itens dos pedidos pela API; pedir o relatório de vendas por produto).
 - A:J = dados do arquivo `Processing_result_Campaign_prefill_template_*` (IDs em texto). B, G, K:X, AB, AC = fórmulas (G = F − 0,5; T = margem; V = preço mínimo p/ 10%; X = status na 11.11/12.12). Y/Z = vendas TikTok (valores). AA = estoque Bling (kits pelo estoque virtual). AD = prioridade (valor). AE = alíquota (ARRAYFORMULA em AE7).
 - Para conferir o que está ativo: arquivo `prefill_template_10` (G = "Current campaign price", H = "New campaign price").
@@ -330,6 +330,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - O limite não é de 100 produtos (usuário). 3º upload: 458 SKUs / 303 produtos (margem ≥ 10% e estoque); 230 recusados por convite, 228 SKUs / 113 produtos aceitos e incluídos na aba (prioridade 201 a 313). Aba: 213 produtos / 380 SKUs, margem média 20,3%. 4º arquivo: 24 SKUs fora do CONTROLE com estoque (Sapatilha XC302, 21627, 22004; custo do cadastro do Bling). IDs gravados com `update_values` e apóstrofo (`'1737…`) ficam em texto.
   - Conferência final com o prefill_template_10 (campanha "Preço Imbatível", 13/07/2026 a 28/02/2027): 379 SKUs / 212 produtos ativos, todos com o mesmo preço da aba. 21627 (ativo, fora do CONTROLE) entrou na aba com custo do cadastro do Bling (R$ 71,20) e margem digitada na linha; 23394/23401 não estavam ativos e saíram. Do 4º arquivo só 21627 foi aceito.
   - `listProducts` com 100 códigos omite SKUs sem avisar (a nota diz "inativos"): reconsulte em lotes de 50 os que não voltaram.
+  - Ativação manual pelo usuário (recomendados "Convidadas"): 23394, 23401 e 8 abaixo de 10% (20719, 13065, 16902, 013901, 22796, 21202, 012066, 8454; menor 7,90%). Sete foram ativados no próprio limite (col. G digitada com o preço real). Não ativados: 22785, 23562, 23560. Linhas 386 a 395, prioridade 401 a 410. Aba: 222 produtos / 389 SKUs.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
   - Sem atualização: 28 sapatilhas Shimano MX100 (só existem como excluídas no Bling) e 014055 (custo 0 no Bling).
