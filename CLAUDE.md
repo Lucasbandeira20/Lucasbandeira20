@@ -142,10 +142,10 @@ Fica dentro da tabela "TABELA TIKTOKSHOP_2".
 
 ### Aba CAMPANHA IMBATÍVEL - 28/02
 
-- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 145 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
+- Só análise. Linhas 1 a 4 = título, regra e resumo; cabeçalho na linha 6; dados de 7 a 158 (só os SKUs ativos na campanha, a pedido do usuário em 10/12/2026), ordenados pela prioridade (AD).
 - **Regras da campanha (usuário, 10/12/2026):** limite de 100 produtos pai (variações não contam); preço = limite do TikTok (col. F do arquivo) − R$ 0,50, sempre, também nas faixas "<="; nunca ativar SKU com margem < 10%; só SKU com estoque no Bling hoje; "defender ao máximo a margem". Prioridade: recomendados do TikTok → os que venderam na campanha anterior → mais vendidos de Shopee/ML (pendente: o Bling não traz itens dos pedidos pela API; pedir o relatório de vendas por produto).
 - A:J = dados do arquivo `Processing_result_Campaign_prefill_template_*` (IDs em texto). B, G, K:X, AB, AC = fórmulas (G = F − 0,5; T = margem; V = preço mínimo p/ 10%; X = status na 11.11/12.12). Y/Z = vendas TikTok (valores). AA = estoque Bling (kits pelo estoque virtual). AD = prioridade (valor). AE = alíquota (ARRAYFORMULA em AE7).
-- Upload: o mesmo arquivo `Processing_result_Campaign_prefill_template_9.xlsx`, só com as linhas escolhidas e a col. G trocada (texto com ponto).
+- Upload: o mesmo arquivo `Processing_result_Campaign_prefill_template_9.xlsx`, só com as linhas escolhidas e a col. G trocada (texto com ponto). Fail_report do TikTok: col. H = motivo; "somente produtos convidados" = trocar o produto.
 
 ### Relatórios do TikTok usados
 
@@ -324,6 +324,7 @@ Use a skill `/tiktok-novos-produtos` (`.claude/skills/tiktok-novos-produtos/`): 
   - Arquivos prefill_template_9 (1.203 SKUs / 673 produtos) e _8 (50 recomendados). Aba nova com 100 produtos / 139 SKUs: 48 recomendados (69 SKUs), 31 que venderam 2+ un. na 11.11/12.12 (49) e 21 que venderam 1 un. (trocáveis por Shopee/ML).
   - Margem média 17,3%, menor 10,05% (22776). Fora: 462 sem estoque (Guidão X-Time Rise, Chaoyang Phantom Dry 2.30 e pares, Kenda Booster 2.40, entre outros), 66 < 10% (recomendados 16902 e 22796), 36 fora do CONTROLE.
   - Excel `Processing_result_Campaign_prefill_template_9.xlsx` entregue. 23549 (CST Camber) tem dois anúncios e entra nos dois.
+  - O TikTok recusou 27 SKUs / 25 produtos (Fail_report: "somente produtos convidados podem participar"), todos acessórios baratos (varejo até R$ 79,90, menos 018785). O arquivo prefill não diz quem é convidado; todos os aceitos tinham varejo ≥ R$ 89. Saíram da aba e entraram 25 substitutos (prioridade 101 a 125: os que venderam, depois maior margem, varejo ≥ R$ 89, estoque ≥ 5). Aba com 100 produtos / 152 SKUs, margem média 19,4%. Excel completo reenviado.
   - `listProducts` com 100 códigos omite SKUs sem avisar (a nota diz "inativos"): reconsulte em lotes de 50 os que não voltaram.
 - **24/11/2026 (atualização de custo do CONTROLE):**
   - Custo do fornecedor padrão no Bling (kits pela soma dos componentes) para 1.184 de 1.212 SKUs. 117 mudaram (54 subiram, 63 caíram); col. E atualizada e o custo anterior guardado em AC.
